@@ -1,0 +1,155 @@
+{
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "primary": "Primary",
+    "home": "Yavuz Çelik — home",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "switchLocale": "Türkçe'ye geç",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "backToTop": "Back to top"
+  },
+  "hero": {
+    "ctaProjects": "View My Work",
+    "ctaContact": "Get in Touch",
+    "ctaCv": "Download CV",
+    "now": "NOW",
+    "focusLabel": "FOCUS",
+    "focus": "Backend architecture · ERP integrations · Document AI and OCR",
+    "trace": "TRACE",
+    "figCaption": "The layers I work across: clients, API, services, data, and the external systems they connect to.",
+    "figAlt": "Layered system diagram. Web, mobile and desktop clients call a web API; an application core, background workers and an OCR pipeline sit behind it; they use SQL Server and connect to external systems: Logo ERP, Bay.t ERP, payment providers and marketplaces."
+  },
+  "figure": {
+    "label": "FIG."
+  },
+  "about": {
+    "label": "ABOUT",
+    "title": "What I do",
+    "subtitle": "A short introduction and the areas I work in.",
+    "statsYears": "Years of Experience",
+    "statsProjects": "Production Projects",
+    "statsUsers": "Users Served",
+    "location": "Türkiye",
+    "company": "Esbi Bilişim"
+  },
+  "skills": {
+    "label": "CAPABILITIES",
+    "title": "What I work with",
+    "subtitle": "The areas I work in, and the tools I use in each.",
+    "categories": {
+      "BACKEND": "Backend Engineering",
+      "FRONTEND": "Frontend",
+      "MOBILE": "Mobile",
+      "DESKTOP": "Desktop",
+      "DATABASE": "Data & Persistence",
+      "INTEGRATION": "Systems & Integrations",
+      "DATA_AI": "Document AI & Computer Vision",
+      "DEVOPS": "DevOps & Delivery",
+      "SECURITY": "Security"
+    },
+    "descriptions": {
+      "BACKEND": "Business applications and APIs on ASP.NET Core, including multi-tenant systems.",
+      "FRONTEND": "Web interfaces with Razor and React.",
+      "MOBILE": "A field-sales app built with React Native and Expo.",
+      "DESKTOP": "WinForms tools and Windows services that run at customer sites.",
+      "DATABASE": "Relational schemas and query work on SQL Server, with EF Core and Dapper side by side.",
+      "INTEGRATION": "Connecting applications to ERP systems, payment providers and marketplaces over REST, SOAP/WCF and SQL.",
+      "DATA_AI": "OCR and computer vision pipelines for handwritten forms; the subject of my ongoing M.Sc. research.",
+      "DEVOPS": "Build and deployment pipelines with GitHub Actions; hosting on IIS.",
+      "SECURITY": "Authentication, password hashing, encryption and rate limiting inside the applications above."
+    }
+  },
+  "projects": {
+    "label": "PROJECTS",
+    "title": "Selected work",
+    "subtitle": "Some of the things I have worked on.",
+    "more": "More projects",
+    "viewAll": "All projects",
+    "readCase": "Read the case study",
+    "stack": "Stack",
+    "moreOnGithub": "More on GitHub",
+    "allTitle": "All Projects",
+    "allSubtitle": "Work across web, mobile, desktop and services.",
+    "backToProjects": "Projects",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "otherProjects": "Other projects",
+    "onThisPage": "ON THIS PAGE",
+    "category": "CATEGORY",
+    "status": "NOTES",
+    "links": "LINKS",
+    "source": "Source code",
+    "live": "Live site",
+    "categories": {
+      "WEB": "Web",
+      "MOBILE": "Mobile",
+      "DESKTOP": "Desktop",
+      "SERVICE": "Service",
+      "API": "API",
+      "ACADEMIC": "Academic"
+    },
+    "workHeading": "Work",
+    "sideLabel": "SIDE PROJECTS",
+    "sideTitle": "Side projects",
+    "sideSubtitle": "Built on my own time, end to end: design, code, tests and deployment.",
+    "kinds": {
+      "WORK": "Work",
+      "PERSONAL": "Side project"
+    },
+    "statuses": {
+      "SHIPPED": "Shipped",
+      "IN_PROGRESS": "In progress"
+    }
+  },
+  "experience": {
+    "label": "EXPERIENCE",
+    "title": "Where I have worked",
+    "present": "Present",
+    "years": "{count, plural, one {# yr} other {# yrs}}",
+    "months": "{count, plural, one {# mo} other {# mos}}"
+  },
+  "publications": {
+    "label": "PUBLICATIONS",
+    "title": "Publications and talks",
+    "subtitle": "Conference papers from my M.Sc. research on FormReader.",
+    "certificate": "Certificate of presentation",
+    "project": "Related project: FormReader"
+  },
+  "contact": {
+    "label": "CONTACT",
+    "title": "Get in touch",
+    "subtitle": "Feel free to write about questions, collaboration or job opportunities.",
+    "emailLabel": "EMAIL",
+    "name": "Full Name",
+    "email": "Email",
+    "message": "Your Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "Your message has been received, thanks!",
+    "error": "Message could not be sent. Try again or reach out by email.",
+    "validation": {
+      "name": "Enter a name with at least 2 characters",
+      "email": "Enter a valid email address",
+      "message": "Message must be at least 10 characters"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "email": "Email"
+  },
+  "notFound": {
+    "title": "The page you're looking for isn't here.",
+    "home": "Home"
+  },
+  "meta": {
+    "titleSuffix": "Full Stack .NET Developer"
+  }
+}

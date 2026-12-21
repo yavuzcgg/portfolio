@@ -1,0 +1,155 @@
+{
+  "nav": {
+    "about": "Hakkımda",
+    "skills": "Yetenekler",
+    "projects": "Projeler",
+    "experience": "Deneyim",
+    "contact": "İletişim",
+    "primary": "Ana menü",
+    "home": "Yavuz Çelik — ana sayfa",
+    "menu": "Menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "skipToContent": "İçeriğe atla",
+    "switchLocale": "Switch to English",
+    "themeToLight": "Açık temaya geç",
+    "themeToDark": "Koyu temaya geç",
+    "backToTop": "Başa dön"
+  },
+  "hero": {
+    "ctaProjects": "Projelerimi Gör",
+    "ctaContact": "İletişime Geç",
+    "ctaCv": "CV İndir",
+    "now": "ŞU AN",
+    "focusLabel": "ODAK",
+    "focus": "Backend mimarisi · ERP entegrasyonları · Doküman yapay zekası ve OCR",
+    "trace": "İZ",
+    "figCaption": "Üzerinde çalıştığım katmanlar: istemciler, API, servisler, veri ve bunların bağlandığı dış sistemler.",
+    "figAlt": "Katmanlı sistem şeması. Web, mobil ve masaüstü istemciler bir web API'yi çağırır; arkasında uygulama çekirdeği, arka plan servisleri ve bir OCR hattı bulunur; bunlar SQL Server kullanır ve dış sistemlere bağlanır: Logo ERP, Bay.t ERP, ödeme sağlayıcıları ve pazaryerleri."
+  },
+  "figure": {
+    "label": "ŞEKİL"
+  },
+  "about": {
+    "label": "HAKKIMDA",
+    "title": "Ne yapıyorum",
+    "subtitle": "Kısaca kendimden ve çalıştığım alanlardan bahsedeyim.",
+    "statsYears": "Yıl Deneyim",
+    "statsProjects": "Üretim Projesi",
+    "statsUsers": "Kullanıcıya Hizmet",
+    "location": "Türkiye",
+    "company": "Esbi Bilişim"
+  },
+  "skills": {
+    "label": "YETKİNLİKLER",
+    "title": "Neyle çalışıyorum",
+    "subtitle": "Çalıştığım alanlar ve her birinde kullandığım araçlar.",
+    "categories": {
+      "BACKEND": "Backend Mühendisliği",
+      "FRONTEND": "Frontend",
+      "MOBILE": "Mobil",
+      "DESKTOP": "Masaüstü",
+      "DATABASE": "Veri Katmanı",
+      "INTEGRATION": "Sistemler ve Entegrasyon",
+      "DATA_AI": "Doküman YZ ve Bilgisayarlı Görü",
+      "DEVOPS": "DevOps ve Dağıtım",
+      "SECURITY": "Güvenlik"
+    },
+    "descriptions": {
+      "BACKEND": "ASP.NET Core üzerinde iş uygulamaları ve API'ler; çok-kiracılı sistemler dahil.",
+      "FRONTEND": "Razor ve React ile web arayüzleri.",
+      "MOBILE": "React Native ve Expo ile geliştirilen saha satış uygulaması.",
+      "DESKTOP": "Müşteri sahasında çalışan WinForms araçları ve Windows servisleri.",
+      "DATABASE": "SQL Server üzerinde ilişkisel şema ve sorgu çalışmaları; EF Core ve Dapper birlikte.",
+      "INTEGRATION": "Uygulamaları ERP sistemlerine, ödeme sağlayıcılarına ve pazaryerlerine REST, SOAP/WCF ve SQL üzerinden bağlamak.",
+      "DATA_AI": "El yazısı formlar için OCR ve bilgisayarlı görü işlem hatları; devam eden yüksek lisans araştırmamın konusu.",
+      "DEVOPS": "GitHub Actions ile derleme ve dağıtım hatları; IIS üzerinde yayın.",
+      "SECURITY": "Yukarıdaki uygulamalarda kimlik doğrulama, parola özetleme, şifreleme ve rate limiting."
+    }
+  },
+  "projects": {
+    "label": "PROJELER",
+    "title": "Seçili işler",
+    "subtitle": "Üzerinde çalıştığım işlerden bazıları.",
+    "more": "Diğer projeler",
+    "viewAll": "Tüm projeler",
+    "readCase": "Detayları oku",
+    "stack": "Teknolojiler",
+    "moreOnGithub": "GitHub'da daha fazlası",
+    "allTitle": "Tüm Projeler",
+    "allSubtitle": "Web, mobil, masaüstü ve servis tarafındaki çalışmalar.",
+    "backToProjects": "Projeler",
+    "previousProject": "Önceki proje",
+    "nextProject": "Sonraki proje",
+    "otherProjects": "Diğer projeler",
+    "onThisPage": "BU SAYFADA",
+    "category": "KATEGORİ",
+    "status": "NOTLAR",
+    "links": "BAĞLANTILAR",
+    "source": "Kaynak kod",
+    "live": "Canlı site",
+    "categories": {
+      "WEB": "Web",
+      "MOBILE": "Mobil",
+      "DESKTOP": "Masaüstü",
+      "SERVICE": "Servis",
+      "API": "API",
+      "ACADEMIC": "Akademik"
+    },
+    "workHeading": "İş projeleri",
+    "sideLabel": "YAN PROJELER",
+    "sideTitle": "Yan projeler",
+    "sideSubtitle": "Kendi zamanımda uçtan uca geliştirdiklerim: tasarım, kod, test ve yayın.",
+    "kinds": {
+      "WORK": "İş projesi",
+      "PERSONAL": "Yan proje"
+    },
+    "statuses": {
+      "SHIPPED": "Yayında",
+      "IN_PROGRESS": "Geliştiriliyor"
+    }
+  },
+  "experience": {
+    "label": "DENEYİM",
+    "title": "Çalıştığım yerler",
+    "present": "Devam ediyor",
+    "years": "{count} yıl",
+    "months": "{count} ay"
+  },
+  "publications": {
+    "label": "YAYINLAR",
+    "title": "Yayınlar ve sunumlar",
+    "subtitle": "FormReader üzerine yüksek lisans araştırmamdan çıkan konferans bildirileri.",
+    "certificate": "Sunum sertifikası",
+    "project": "İlgili proje: FormReader"
+  },
+  "contact": {
+    "label": "İLETİŞİM",
+    "title": "İletişime geçin",
+    "subtitle": "Soru, iş birliği ya da iş teklifi için yazabilirsiniz.",
+    "emailLabel": "E-POSTA",
+    "name": "Ad Soyad",
+    "email": "E-posta",
+    "message": "Mesajınız",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "success": "Mesajın ulaştı, teşekkürler!",
+    "error": "Mesaj gönderilemedi. Tekrar dene ya da e-posta ile ulaş.",
+    "validation": {
+      "name": "En az 2 karakterlik bir ad girin",
+      "email": "Geçerli bir e-posta adresi girin",
+      "message": "Mesaj en az 10 karakter olmalı"
+    }
+  },
+  "footer": {
+    "rights": "Tüm hakları saklıdır.",
+    "email": "E-posta"
+  },
+  "notFound": {
+    "title": "Aradığın sayfa burada değil.",
+    "home": "Ana Sayfa"
+  },
+  "meta": {
+    "titleSuffix": "Full Stack .NET Developer"
+  }
+}

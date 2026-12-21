@@ -1,0 +1,5 @@
+# Linux'ta çalışacak dosyalar CRLF ile bozulmasın (deploy.sh "bad interpreter" verir)
+*.sh text eol=lf
+Dockerfile text eol=lf
+Caddyfile text eol=lf
+*.yml text eol=lf

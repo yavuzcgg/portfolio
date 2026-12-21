@@ -1,0 +1,90 @@
+# master'a her push'ta: once tip/lint kontrolu + birim ve uctan uca testler,
+# hepsi gecerse sunucuda deploy.
+# Derleme sunucuda yapilir: sayfalar build sirasinda veritabanindan uretildigi
+# icin (SSG) imaj DB'ye erisebilen makinede derlenmek zorunda.
+# Sunucudaki anahtar authorized_keys'te command= ile yalniz
+# /usr/local/bin/portfolio-ci-deploy betigine kilitlidir (git pull + deploy.sh).
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Ust uste push'larda deploy'lar sirayla calisir, yarida kesilmez
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # E2E testleri derlenmis uygulamaya karsi kosar; SSG build DB'den okudugu
+    # icin seed'li bir Postgres gerekir
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
+      AUTH_SECRET: ci-only-secret-not-used-in-production-000000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint .
+      - name: Birim testleri
+        run: npm test
+      - name: Veritabani + build
+        run: |
+          npx prisma migrate deploy
+          npx prisma db seed
+          npm run build
+      - name: Playwright tarayicisi
+        run: npx playwright install --with-deps chromium
+      - name: Uctan uca testler
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Sunucuda deploy
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o ServerAliveInterval=30 root@"$HOST"
+      - name: Site ayakta mi
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://yavuzcelik.com/tr) || true
+            [ "$code" = 200 ] && { echo "OK ($code)"; exit 0; }
+            echo "deneme $i: $code"; sleep 10
+          done
+          exit 1
