@@ -18,6 +18,9 @@ type ProjectSeed = {
   highlightEn?: string;
   techStack: string[];
   category: "WEB" | "MOBILE" | "DESKTOP" | "SERVICE" | "API" | "ACADEMIC";
+  /** Verilmezse şemadaki varsayılan: WORK */
+  kind?: "WORK" | "PERSONAL";
+  liveUrl?: string;
   featured: boolean;
   sortOrder: number;
 };
@@ -402,6 +405,63 @@ I built a .NET Framework 4.8 WinForms UI together with a continuously running Wi
     category: "DESKTOP",
     featured: false,
     sortOrder: 7,
+  },
+  {
+    slug: "daoxin",
+    titleTr: "Daoxin — Hedef ve Alışkanlık Planlayıcı",
+    titleEn: "Daoxin — Goal and Habit Planner",
+    summaryTr:
+      "Uzun vadeli hedefleri kilometre taşlarına, haftalık odağa ve dürüst bir ilerleme kaydına dönüştüren kişisel planlayıcı. Kaçan günü ceza saymaz.",
+    summaryEn:
+      "A personal planner that turns long-term goals into milestones, a weekly focus and an honest record of progress. A missed day is not a failure.",
+    descriptionTr: `## Problem
+Alışkanlık uygulamalarının çoğu kesintisiz gün serisine dayanıyor: bir gün kaçınca seri sıfırlanıyor, geciken işler kırmızı bir listeye dönüşüyor. Yıllık hedef ile bugün yapılacak iş arasındaki bağ da çoğu zaman kopuk kalıyor.
+
+## Çözüm
+Vizyon, hedef, kilometre taşı ve haftayı tek bir zincirde birleştiren iki dilli bir web uygulaması geliştirdim. Hafta en fazla üç odakla planlanıyor; alışkanlıklar seriyle değil hafta içindeki oranla ("3/4") ölçülüyor, dinlenme ve atlanan gün olağan durumlar sayılıyor. Uygulama şu an kapalı alfada; herkese açık demo, her ziyaretçiye kurgusal verilerle dolu, 24 saat sonra silinen özel bir kopya açıyor.
+
+## Teknik Detaylar
+- Next.js 16 (App Router, Server Actions), React 19 ve TypeScript; Drizzle ile PostgreSQL 18
+- Alışkanlık takvimi, hedef değer ve hedef değişiklikleri üzerine yazılmadan eklenir; geçmiş haftalar kendi kurallarıyla kalır
+- Better Auth ile passkey, yedek olarak parola + TOTP; genel kayıt kapalı
+- Her sorgu oturumdaki kişiyle sınırlı; bir hesabın başkasının kaydını okuyamadığı testlerle denetleniyor
+- İstek başına nonce kullanan katı Content Security Policy, CI'da bağımlılık ve statik güvenlik taramaları
+- Birim, gerçek PostgreSQL üzerinde entegrasyon ve Playwright uçtan uca testleri
+- Tüm verinin okunabilir Markdown ya da eksiksiz JSON olarak dışa aktarımı
+- Docker ve Caddy ile VPS'e dağıtım, her gece şifreli yedek ve geri yükleme tatbikatı`,
+    descriptionEn: `## Problem
+Most habit apps are built on unbroken streaks: miss one day and the streak resets, while late tasks pile up in a red list. The link between a yearly goal and what to do today is often missing too.
+
+## Solution
+I built a bilingual web app that joins vision, goals, milestones and the week in one chain. A week is planned with at most three focus items; habits are measured by the share done within the week ("3/4") rather than by streaks, and rest or skipped days are normal states. The app is in private alpha; the public demo gives each visitor a private copy filled with fictional data, deleted after 24 hours.
+
+## Technical Details
+- Next.js 16 (App Router, Server Actions), React 19 and TypeScript; PostgreSQL 18 with Drizzle
+- Changes to habit schedules, targets and goals are appended, never overwritten, so past weeks keep their own rules
+- Passkeys through Better Auth, with password + TOTP as the fallback; public sign-up is closed
+- Every query is scoped to the signed-in person, and tests check that one account cannot read another's records
+- A strict Content Security Policy with a nonce per request, plus dependency and static security scans in CI
+- Unit tests, integration tests on a real PostgreSQL and Playwright end-to-end tests
+- Export of all data as readable Markdown or complete JSON
+- Deployed to a VPS with Docker and Caddy, with nightly encrypted backups and a restore drill`,
+    highlightTr: "Kapalı alfa · herkese açık demo",
+    highlightEn: "Private alpha · public demo",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Better Auth",
+      "Tailwind CSS",
+      "Playwright",
+      "Docker",
+    ],
+    category: "WEB",
+    kind: "PERSONAL",
+    liveUrl: "https://daoxin-demo.yavuzcelik.com",
+    featured: false,
+    sortOrder: 8,
   },
 ];
 

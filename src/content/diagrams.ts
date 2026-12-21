@@ -497,6 +497,32 @@ export const PROJECT_DIAGRAMS: Record<string, FlowSpec> = {
       },
     ],
   },
+
+  daoxin: {
+    direction: "row",
+    caption: {
+      tr: "Vizyondan haftaya inen zincir: hedefler kilometre taşlarına bölünür, hafta en fazla üç odakla planlanır.",
+      en: "The chain from vision down to the week: goals split into milestones, and a week is planned with at most three focus items.",
+    },
+    stages: [
+      { nodes: [{ label: { tr: "Vizyon", en: "Vision" } }] },
+      { nodes: [{ label: { tr: "Hedefler", en: "Goals" } }] },
+      { nodes: [{ label: { tr: "Kilometre taşları", en: "Milestones" } }] },
+      {
+        nodes: [
+          {
+            kind: "key",
+            label: { tr: "Hafta", en: "The week" },
+            sub: { tr: "en fazla üç odak", en: "at most three focus items" },
+          },
+          {
+            label: { tr: "Alışkanlıklar", en: "Habits" },
+            sub: { tr: "seri değil, oran", en: "a share, not a streak" },
+          },
+        ],
+      },
+    ],
+  },
 };
 
 export function getProjectDiagram(slug: string): FlowSpec | null {
