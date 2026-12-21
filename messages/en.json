@@ -111,7 +111,7 @@
   },
   "experience": {
     "label": "EXPERIENCE",
-    "title": "Where I have worked",
+    "title": "Work and research",
     "present": "Present",
     "years": "{count, plural, one {# yr} other {# yrs}}",
     "months": "{count, plural, one {# mo} other {# mos}}"

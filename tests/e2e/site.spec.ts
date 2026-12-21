@@ -21,6 +21,14 @@ test.describe("public site", () => {
     });
   }
 
+  test("thesis research is not presented as a job title", async ({ page }) => {
+    // 2026-09-10: Sakarya'daki çalışma ücretli pozisyon değil, tez araştırması
+    for (const locale of ["en", "tr"]) {
+      await page.goto(`/${locale}`);
+      await expect(page.locator("body")).not.toContainText(/Research Engineer|Araştırmacı Mühendis/);
+    }
+  });
+
   test("root redirects to a locale", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/(tr|en)$/);

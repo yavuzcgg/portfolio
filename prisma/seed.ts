@@ -465,16 +465,18 @@ const skills: Array<{
 const experiences = [
   {
     company: "Sakarya Üniversitesi",
-    roleTr: "Araştırmacı Mühendis",
-    roleEn: "Research Engineer",
+    // Ücretli bir pozisyon değil, yüksek lisans tez araştırması (2026-09-10'da
+    // netleşti): unvan buna göre, CV'deki çerçeveyle aynı.
+    roleTr: "Yüksek Lisans Tez Araştırmacısı",
+    roleEn: "M.Sc. Thesis Researcher",
     descriptionTr:
-      "El yazısıyla doldurulan Türkçe üretim formlarından yapılandırılmış veri çıkaran FormReader sistemini geliştiriyorum. Şablon öncelikli geometrik normalizasyon, PaddleOCR/SVTR tabanlı tanıma modelleri, serbest metin alanları için görsel-dil modelleri ve insan doğrulamalı bir kalite katmanı üzerinde çalışıyor, değerlendirmeleri eğitimde görülmemiş yazarlarla yapıyorum. Çalışmanın bildirisini Kasım 2026'da ICEECIT 2026'da sundum. Araştırma, Sakarya Üniversitesi BAP kapsamında desteklenmektedir.",
+      "Veri Bilimi ve Yapay Zeka yüksek lisans tezim kapsamında, el yazısıyla doldurulan Türkçe üretim formlarından yapılandırılmış veri çıkaran FormReader sistemini geliştiriyorum. Şablon öncelikli geometrik normalizasyon, PaddleOCR/SVTR tabanlı tanıma modelleri, serbest metin alanları için görsel-dil modelleri ve insan doğrulamalı bir kalite katmanı üzerinde çalışıyor, değerlendirmeleri eğitimde görülmemiş yazarlarla yapıyorum. Çalışmayla ilgili bildirileri Kasım 2026'da ICEECIT 2026 (IEEE) ve 48. IBIMA konferanslarında sundum. Araştırma, Sakarya Üniversitesi BAP kapsamında desteklenmektedir.",
     descriptionEn:
-      "I develop FormReader, a system that extracts structured data from handwritten Turkish production forms. I work on template-first geometric normalization, PaddleOCR/SVTR-based recognition models, vision-language models for free-text fields and a human-in-the-loop quality layer, and evaluate them on writers unseen during training. I presented a paper on the work at ICEECIT 2026 in November 2026. The research is supported by Sakarya University BAP.",
+      "For my M.Sc. thesis in Data Science and AI, I develop FormReader, a system that extracts structured data from handwritten Turkish production forms. I work on template-first geometric normalization, PaddleOCR/SVTR-based recognition models, vision-language models for free-text fields and a human-in-the-loop quality layer, and evaluate them on writers unseen during training. I presented papers on the work at ICEECIT 2026 (IEEE) and the 48th IBIMA Conference in November 2026. The research is supported by Sakarya University BAP.",
     location: "Türkiye",
     startDate: new Date("2026-01-01"),
     endDate: null,
-    sortOrder: 0,
+    sortOrder: 1,
   },
   {
     company: "Esbi Bilişim ve Telekomünikasyon",
@@ -487,7 +489,7 @@ const experiences = [
     location: "Türkiye",
     startDate: new Date("2023-09-01"),
     endDate: null,
-    sortOrder: 1,
+    sortOrder: 0,
   },
   {
     company: "Kurumsal Yazılım A.Ş. (HarmonyERP)",
@@ -538,6 +540,12 @@ async function main() {
     });
   }
   console.log(`  ${skills.length} skill`);
+
+  // Unvanı değişen kayıtlar: anahtar company+roleTr olduğu için eskisi kendiliğinden
+  // silinmez, burada açıkça kaldırılıyor
+  await prisma.experience.deleteMany({
+    where: { company: "Sakarya Üniversitesi", roleTr: "Araştırmacı Mühendis" },
+  });
 
   // Experience: upsert için doğal anahtar yok — company+roleTr ile bul, yoksa oluştur
   for (const e of experiences) {
