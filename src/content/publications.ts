@@ -18,7 +18,6 @@ export type Publication = {
   /** Sıralama için başlangıç günü (YYYY-AA-GG) */
   date: string;
   dateLabel: Bilingual;
-  certificateUrl?: string;
   /** İlgili proje sayfası */
   projectSlug?: string;
 };
@@ -39,7 +38,6 @@ export const publications: Publication[] = [
     },
     date: "2026-11-29",
     dateLabel: { tr: "29–30 Kasım 2026", en: "29–30 Nov 2026" },
-    certificateUrl: "/certificates/ibima-48-certificate-of-presentation.pdf",
     projectSlug: "formreader",
   },
   {

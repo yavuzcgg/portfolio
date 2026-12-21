@@ -67,16 +67,12 @@ test.describe("public site", () => {
     await expect(page.getByRole("status")).toHaveCount(0);
   });
 
-  test("publications list both papers with a working certificate", async ({ page, request }) => {
+  test("publications list both papers", async ({ page }) => {
     await page.goto("/en#publications");
     const section = page.locator("#publications");
     await expect(section.getByRole("heading", { level: 3 })).toHaveCount(2);
     await expect(section).toContainText("IBIMA");
     await expect(section).toContainText("ICEECIT");
-    const href = await section.getByRole("link", { name: "Certificate of presentation" }).getAttribute("href");
-    const res = await request.get(href!);
-    expect(res.status()).toBe(200);
-    expect(res.headers()["content-type"]).toContain("pdf");
   });
 
   test("section numbers run in order", async ({ page }) => {

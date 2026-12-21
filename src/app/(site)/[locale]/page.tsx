@@ -391,7 +391,6 @@ export default async function HomePage({
                 items={publications}
                 locale={locale}
                 labels={{
-                  certificate: t("publications.certificate"),
                   project: t("publications.project"),
                 }}
               />

@@ -119,7 +119,7 @@ The end-to-end tests check that:
 - both locales render and the language toggle works;
 - an unknown project returns a real `404`;
 - contact form validation works;
-- the CV and certificate files exist;
+- the CV files exist;
 - the security headers are present;
 - `/admin` requires a session.
 

@@ -1,4 +1,3 @@
-import { FileBadge } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { SELF_AUTHOR, type Publication } from "@/content/publications";
@@ -15,7 +14,7 @@ export function Publications({
 }: {
   items: Publication[];
   locale: Locale;
-  labels: { certificate: string; project: string };
+  labels: { project: string };
 }) {
   return (
     <ol className="border-t border-border-token">
@@ -47,25 +46,12 @@ export function Publications({
               {pub.venue}
               <span className="text-text-secondary"> · {pub.place[locale]}</span>
             </p>
-            {pub.certificateUrl || pub.projectSlug ? (
-              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-                {pub.certificateUrl ? (
-                  <a
-                    href={pub.certificateUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={arrowLink}
-                  >
-                    <FileBadge className="size-4" strokeWidth={1.75} aria-hidden="true" />
-                    {labels.certificate}
-                  </a>
-                ) : null}
-                {pub.projectSlug ? (
-                  <Link href={`/projects/${pub.projectSlug}`} className={arrowLink}>
-                    {labels.project}
-                    <Arrow />
-                  </Link>
-                ) : null}
+            {pub.projectSlug ? (
+              <p className="mt-4 text-[15px]">
+                <Link href={`/projects/${pub.projectSlug}`} className={arrowLink}>
+                  {labels.project}
+                  <Arrow />
+                </Link>
               </p>
             ) : null}
           </div>
